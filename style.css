@@ -259,6 +259,17 @@ code {
   background: var(--pickle);
   border-color: transparent;
 }
+.room-tabs .tab-count {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(143, 209, 90, .22);
+  color: var(--pickle);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.room-tabs button.active .tab-count { background: rgba(12, 20, 5, .22); color: #0c1405; }
 
 /* ---------- 본문 3단 ---------- */
 .layout {
@@ -755,38 +766,7 @@ code {
 @media (max-width: 900px) {
   body { font-size: 14.5px; }
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .side {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    border-right: none;
-    border-bottom: 1px solid var(--line-soft);
-    background: transparent;
-    scrollbar-width: none;
-  }
-  .side::-webkit-scrollbar { display: none; }
-  .side-block { margin: 0; flex: 0 0 auto; }
-  .side-block h2 { display: none; }
-  .side-block:nth-child(2) { display: none; }
-  .members { display: flex; gap: 8px; }
-  .member {
-    width: auto;
-    grid-template-columns: 22px auto auto;
-    gap: 7px;
-    padding: 5px 10px 5px 6px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, .03);
-    border-radius: 999px;
-  }
-  .member .avatar { width: 22px; height: 22px; border-radius: 7px; font-size: 10px; }
-  .member-main { display: flex; align-items: center; }
-  .member-name { font-size: 12.5px; gap: 5px; }
-  .member-role { display: none; }
-  .member-count { min-width: 17px; height: 17px; font-size: 10px; padding: 0 5px; }
-
+  .side { display: none; }
   .room-tabs { display: flex; }
   .brand-text small { display: none; }
   .sync { font-size: 11px; padding: 4px 9px; }

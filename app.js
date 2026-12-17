@@ -438,7 +438,9 @@
     var tabs = $('roomTabs');
     tabs.innerHTML = ROOMS.map(function (r) {
       var active = state.room === r.id ? ' active' : '';
-      return '<button class="' + active.trim() + '" data-room="' + r.id + '">' + esc(r.label) + '</button>';
+      var count = r.id === 'meeting' ? 0 : openCount(r.id);
+      var badge = count > 0 ? '<span class="tab-count">' + count + '</span>' : '';
+      return '<button class="' + active.trim() + '" data-room="' + r.id + '">' + esc(r.label) + badge + '</button>';
     }).join('');
   }
 
