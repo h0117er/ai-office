@@ -56,6 +56,7 @@
   const AGENTS = AGENT_IDS.map(function (id) { return PEOPLE[id]; });
   const BY_NAME = {};
   AGENTS.forEach(function (a) { BY_NAME[a.name] = a; });
+  BY_NAME[PEOPLE.erin.name] = PEOPLE.erin;
 
   const ROOMS = [{ id: 'meeting', name: '회의방', label: '#회의방', tone: 'room', desc: '모든 AI가 함께 보는 방' }]
     .concat(AGENTS.map(function (a) {
@@ -101,7 +102,7 @@
 
   function roomOf(m) { return m && m.room ? m.room : 'meeting'; }
 
-  const MENTION_RE = /@(피클|뮤즈|클로드|제미나이|루나|all)/g;
+  const MENTION_RE = /@(피클|뮤즈|클로드|제미나이|루나|에린|all)/g;
 
   function parseMentions(text) {
     var out = [];
