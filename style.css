@@ -59,6 +59,7 @@ body {
 }
 
 h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 code {
