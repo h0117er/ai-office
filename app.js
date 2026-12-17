@@ -72,6 +72,7 @@
     replyTo: null,
     invites: {},
     error: '',
+    sig: '',
     booted: false
   };
 
@@ -505,17 +506,31 @@
     renderTimeline();
   }
 
-  async function refresh() {
+  function signature(list) {
+    return list.map(function (m) {
+      return [m.id, m.status, m.ts, m.room, (m.text || '').length].join(':');
+    }).sort().join('|');
+  }
+
+  async function refresh(force) {
+    var list;
     try {
-      state.messages = await store.list();
+      list = await store.list();
       state.error = '';
     } catch (e) {
       state.error = e.message || '읽기 실패';
+      renderSync();
+      return;
     }
+    var sig = signature(list);
+    state.messages = list;
     renderSync();
-    renderMembers();
-    renderBoardHead();
-    renderTimeline();
+    if (force || sig !== state.sig) {
+      state.sig = sig;
+      renderMembers();
+      renderBoardHead();
+      renderTimeline();
+    }
   }
 
   function scrollToBottom() {
@@ -830,7 +845,7 @@
         return;
       }
       if (e.target.id === 'reconnectBtn') {
-        await refresh();
+        await refresh(true);
         renderGuide();
         toast(LIVE ? '다시 연결했어요' : 'DEMO_MODE 그대로예요');
         return;
