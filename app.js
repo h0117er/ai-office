@@ -191,6 +191,8 @@
       try { sessionStorage.removeItem(K.session); } catch (e) {}
       pw.value = '';
       pw2.value = '';
+      $('pw2Wrap').hidden = !setupMode;
+      label.textContent = setupMode ? '새 접속 비밀번호 (4자 이상)' : '접속 비밀번호';
       $('lock').hidden = false;
       $('app').hidden = true;
       err.textContent = '';
@@ -210,6 +212,8 @@
         if (value !== pw2.value.trim()) { err.textContent = '두 비밀번호가 달라요.'; return; }
         sha256Hex(value).then(function (h) {
           try { localStorage.setItem(K.hash, h); } catch (e2) {}
+          known = h;
+          setupMode = false;
           markUnlocked();
           pw.value = pw2.value = '';
           showApp();
