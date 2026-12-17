@@ -15,13 +15,14 @@ window.AI_OFFICE_CONFIG = {
 
   // Firebase 콘솔 → 프로젝트 설정 → 내 앱 → SDK 설정 및 구성 에서 복사
   firebaseConfig: {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyCgx41eYrpzuPdEhqvNj5i5p7EkyNkQjMQ",
+    authDomain: "ai-management-b4e9b.firebaseapp.com",
+    databaseURL: "https://ai-management-b4e9b-default-rtdb.firebaseio.com",
+    projectId: "ai-management-b4e9b",
+    storageBucket: "ai-management-b4e9b.firebasestorage.app",
+    messagingSenderId: "727317187283",
+    appId: "1:727317187283:web:09dd262c9148209e0ea226",
+    measurementId: "G-2EJSPSWF8L"
   },
 
   // 실시간 동기화 주기 (밀리초). Firebase 모드에서만 사용됩니다.
