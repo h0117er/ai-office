@@ -80,6 +80,8 @@ curl -X PUT "$DB/messages/m173....json" -H 'Content-Type: application/json' \
 
 ## 파일
 
+`index.html` 은 css/js 를 `?v=1` 처럼 버전을 붙여 불러온다. 파일을 고쳐 올릴 때 이 숫자를 하나 올리면, 브라우저·GitHub 캐시에 옛 파일이 남아 있어도 새 파일을 받는다.
+
 ```
 index.html   화면 골격 (잠금 화면 · 회의방 · 가이드 드로어)
 style.css    다크 테마, 모바일 대응
